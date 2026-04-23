@@ -919,7 +919,7 @@ export default function HomePage() {
             <h1 className="wr1-hero-title">LUCKY DRAW</h1>
             <div style={{ width: 48, height: 1, background: "linear-gradient(90deg, rgba(82,193,182,0.4), transparent)" }} />
           </div>
-          <p className="wr1-hero-sub">Chương trình quay số may mắn kỷ niệm 20 năm INTERLOG</p>
+          <p className="wr1-hero-sub">Chương trình quay số may mắn chương trình WR1 Launching</p>
         </div>
 
         {/* ═══════════════════════════════════════
@@ -1047,29 +1047,86 @@ export default function HomePage() {
           {/* ══════════════════════════════════════════
               Spinning Wheel Section
           ══════════════════════════════════════════ */}
-          <div className="wr1-page-enter-3 relative w-full" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            
+          {/* ══════════════════════════════════════════
+              Spinning Wheel Section
+          ══════════════════════════════════════════ */}
+          <div className="wr1-page-enter-3 w-full flex flex-col xl:flex-row items-center justify-center gap-8 xl:gap-12" style={{ marginTop: 24 }}>
 
+            {/* ── Left Side: Winner Banner ── */}
+            <div className="w-full xl:w-[320px] flex-shrink-0 flex flex-col justify-center order-2 xl:order-1 transition-all">
+              {lastWinner && !showWinnerPopup ? (
+                <div 
+                  className="wr1-winner-banner shadow-[0_0_40px_rgba(41,146,139,0.3)] border border-[rgba(82,193,182,0.3)] rounded-[24px] overflow-hidden relative" 
+                  style={{ width: "100%", padding: "32px 24px", background: "linear-gradient(145deg, rgba(6,14,13,0.9) 0%, rgba(20,50,48,0.8) 100%)", backdropFilter: "blur(20px)" }}
+                >
+                  <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-[#2de8cd] via-[#29928c] to-[#0a956e]" />
+                  
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 10, marginBottom: 16 }}>
+                    <div className="w-10 h-10 rounded-full bg-[rgba(255,215,0,0.15)] border border-[rgba(255,215,0,0.3)] flex items-center justify-center shadow-[0_0_15px_rgba(255,215,0,0.2)]">
+                      <span style={{ fontSize: 18, filter: "drop-shadow(0 0 5px rgba(255,215,0,0.8))" }}>🏆</span>
+                    </div>
+                    <span style={{
+                      fontFamily: "var(--wr1-font)",
+                      fontSize: 14,
+                      fontWeight: 800,
+                      letterSpacing: "0.2em",
+                      textTransform: "uppercase",
+                      color: "var(--wr1-light)",
+                      textShadow: "0 0 10px rgba(82,193,182,0.6)"
+                    }}>
+                      CHÚC MỪNG
+                    </span>
+                  </div>
 
-            {participants.length > 0 ? (
-              <LuckWheel
-                participants={getWheelParticipants()}
-                onSpinEnd={handleSpinEnd}
-                isSpinning={isSpinning}
-                onSpinStart={handleSpinStart}
-                onRemoveWinner={handleRemoveWinner}
-                predeterminedWinner={predeterminedWinner}
-                selectedPrize={selectedPrize}
-              />
-            ) : (
-              <div
-                className="wr1-wheel-placeholder"
-                style={{ width: 460, height: 460 }}
-              >
-                <div style={{ textAlign: "center" }}>
+                  <p style={{ fontFamily: "var(--wr1-font)", fontSize: 15, color: "rgba(255,255,255,0.7)", fontWeight: 500, lineHeight: 1.6 }}>
+                    <strong style={{ 
+                      color: "#ffffff", 
+                      fontWeight: 800, 
+                      display: "block", 
+                      fontSize: 22, 
+                      marginBottom: 10, 
+                      filter: "drop-shadow(0 0 8px rgba(255,255,255,0.4))",
+                      lineHeight: 1.3
+                    }}>
+                      {lastWinner}
+                    </strong>
+                    đã xuất sắc trúng giải{" "}
+                    <strong style={{ 
+                      color: "#FDE047", 
+                      fontWeight: 800, 
+                      display: "inline-block",
+                      marginTop: 4,
+                      padding: "4px 10px",
+                      background: "rgba(255,215,0,0.1)",
+                      borderRadius: "6px",
+                      border: "1px solid rgba(255,215,0,0.3)"
+                    }}>
+                      {lastPrizeName || "Bí mật"}
+                    </strong>
+                  </p>
+                </div>
+              ) : <div className="hidden xl:block h-[10px]" />}
+            </div>
+
+            {/* ── Right/Center Side: Wheel ── */}
+            <div className="flex-shrink-0 flex justify-center items-center order-1 xl:order-2">
+              {participants.length > 0 ? (
+                <LuckWheel
+                  participants={getWheelParticipants()}
+                  onSpinEnd={handleSpinEnd}
+                  isSpinning={isSpinning}
+                  onSpinStart={handleSpinStart}
+                  onRemoveWinner={handleRemoveWinner}
+                  predeterminedWinner={predeterminedWinner}
+                  selectedPrize={selectedPrize}
+                />
+              ) : (
+                <div
+                  className="wr1-wheel-placeholder flex flex-col items-center justify-center rounded-full w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px]"
+                >
                   <Upload
-                    size={52}
-                    style={{ color: "rgba(82,193,182,0.6)", margin: "0 auto 14px", display: "block" }}
+                    size={48}
+                    style={{ color: "rgba(82,193,182,0.6)", margin: "0 auto 12px", display: "block" }}
                   />
                   <p style={{
                     fontFamily: "var(--wr1-font)",
@@ -1080,45 +1137,12 @@ export default function HomePage() {
                   }}>
                     Tải danh sách để bắt đầu
                   </p>
-                  <p style={{
-                    fontFamily: "var(--wr1-font)",
-                    fontSize: 12,
-                    color: "rgba(255,255,255,0.28)",
-                    marginTop: 6,
-                    letterSpacing: "0.03em",
-                  }}>
-                    File Excel (.xlsx / .xls / .csv)
-                  </p>
                 </div>
-              </div>
-            )}
-
-            {/* Winner banner */}
-            {lastWinner && !showWinnerPopup && (
-              <div className="wr1-winner-banner" style={{ marginTop: 28, maxWidth: 520, width: "100%" }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, marginBottom: 8 }}>
-                  <span style={{ fontSize: 24 }}>🎉</span>
-                  <span style={{
-                    fontFamily: "var(--wr1-font)",
-                    fontSize: 14,
-                    fontWeight: 800,
-                    letterSpacing: "0.1em",
-                    textTransform: "uppercase",
-                    color: "var(--wr1-light)",
-                  }}>
-                    Chúc Mừng!
-                  </span>
-                  <span style={{ fontSize: 24 }}>🎉</span>
-                </div>
-                <p style={{ fontFamily: "var(--wr1-font)", fontSize: 17, color: "rgba(255,255,255,0.85)", fontWeight: 500 }}>
-                  <strong style={{ color: "var(--wr1-light)", fontWeight: 800 }}>{lastWinner}</strong>
-                  {" "}đã trúng{" "}
-                  <strong style={{ color: "var(--wr1-lighter)", fontWeight: 800 }}>
-                    {lastPrizeName || "một giải thưởng"}
-                  </strong>!
-                </p>
-              </div>
-            )}
+              )}
+            </div>
+            
+            {/* Empty right side balancer to keep wheel centered if needed, but flex-row with gap is fine */}
+            <div className="hidden xl:block w-[320px] order-3"></div>
           </div>
         </div>
       </main>

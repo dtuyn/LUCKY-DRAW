@@ -34,14 +34,14 @@ export function LuckWheel({
   const lastTimeRef = useRef<number>(0)
 
   const segmentColors = [
-    "#FF6347", // Tomato
-    "#FF4500", // OrangeRed
-    "#FF8C00", // DarkOrange
-    "#FFD700", // Gold
-    "#8A2BE2", // BlueViolet
-    "#DA70D6", // Orchid
-    "#FF1493", // DeepPink
-    "#FF69B4", // HotPink
+    "#29928c", // WR1 Primary Teal
+    "#52ffa0", // WR1 Bright Green
+    "#2dc1ac", // WR1 Mid Teal
+    "#0a956e", // WR1 Dark Green
+    "#2de8cd", // WR1 Light Cyan
+    "#1a7772", // WR1 Deep Teal (Contrast)
+    "#97ffd2", // WR1 Pale Mint
+    "#2fd3bf", // WR1 Cyan
   ]
 
   const numSegments = participants.length > 0 ? participants.length : 8
@@ -259,7 +259,9 @@ export function LuckWheel({
   }
 
   return (
-    <div className="relative w-[700px] h-[700px] sm:w-[800px] sm:h-[800px] lg:w-[900px] lg:h-[900px] xl:w-[1000px] xl:h-[1000px] flex items-center justify-center">
+    <div className="flex flex-col items-center max-w-full">
+      {/* Container */}
+      <div className="relative w-[340px] h-[340px] sm:w-[450px] sm:h-[450px] md:w-[500px] md:h-[500px] lg:w-[600px] lg:h-[600px] xl:w-[680px] xl:h-[680px] flex items-center justify-center flex-shrink-0">
       {/* Wheel Container */}
       <div
         ref={wheelRef}
@@ -346,13 +348,13 @@ export function LuckWheel({
         )}
 
         {/* Central Circle - New Sunburst Design */}
-        <div className="absolute inset-[35%] sm:inset-[37%] lg:inset-[39%] xl:inset-[41%] rounded-full flex items-center justify-center">
+        <div className="absolute inset-[33%] sm:inset-[35%] lg:inset-[37%] xl:inset-[38%] rounded-full flex items-center justify-center">
           <button
             onClick={handleSpin}
             disabled={participants.length === 0 || isSpinning}
             className={cn(
-              "relative rounded-full shadow-[0_0_50px_rgba(41,146,139,0.5)] hover:shadow-[0_0_80px_rgba(82,193,182,0.7)] transition-all duration-500 transform hover:scale-105",
-              "w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 lg:w-52 lg:h-52 xl:w-60 xl:h-60",
+              "relative rounded-full shadow-[0_0_30px_rgba(41,146,139,0.5)] hover:shadow-[0_0_50px_rgba(82,193,182,0.7)] transition-all duration-500 transform hover:scale-105",
+              "w-full h-full",
               "flex items-center justify-center overflow-hidden cursor-pointer",
               "disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-[0_0_50px_rgba(41,146,139,0.5)]",
               "border-[3px] border-[rgba(82,193,182,0.3)] hover:border-[rgba(82,193,182,0.6)]",
@@ -374,7 +376,7 @@ export function LuckWheel({
             <div className="absolute inset-0 rounded-full opacity-30 animate-spin" style={{ background: "conic-gradient(from 0deg, transparent 0deg, transparent 180deg, rgba(255,255,255,0.4) 360deg)", animationDuration: "5s" }} />
 
             {/* Center Logo */}
-            <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 xl:w-40 xl:h-40 flex items-center justify-center p-1 sm:p-2">
+            <div className="relative z-10 w-[75%] h-[75%] flex items-center justify-center">
               <img
                 src="/images/logo-wr1-white.png"
                 alt="WR1 Logo"
@@ -404,6 +406,7 @@ export function LuckWheel({
           </button>
         </div>
       </div>
+    </div>
     </div>
   )
 }

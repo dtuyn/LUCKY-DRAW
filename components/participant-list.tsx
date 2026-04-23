@@ -28,16 +28,34 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
       const worksheet = XLSX.utils.json_to_sheet(data)
       const workbook = XLSX.utils.book_new()
       XLSX.utils.book_append_sheet(workbook, worksheet, "DanhSachTrungThuong")
+      
+      // Ép kiểu mảng nhị phân chuẩn Excel
       const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" })
+      
+      // Tạo Blob với MIME type tuyệt đối chính xác 
       const blob = new Blob([excelBuffer], {
-        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8",
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       })
+      
+      const url = window.URL.createObjectURL(blob)
       const link = document.createElement("a")
-      link.href = URL.createObjectURL(blob)
-      link.download = "DanhSach_NguoiTrungThuong.xlsx"
+      link.style.display = "none"
+      link.href = url
+      
+      // Gắn tên định dạng .xlsx rõ ràng
+      link.setAttribute("download", "DanhSachTrungThuong_WR1.xlsx")
+      link.setAttribute("target", "_blank")
+      
       document.body.appendChild(link)
+      
+      // Trigger click
       link.click()
-      document.body.removeChild(link)
+      
+      // Dọn dẹp rác bộ nhớ an toàn (Delay 100ms để trình duyệt kịp xử lý request file trước khi bị xóa DOM)
+      setTimeout(() => {
+        document.body.removeChild(link)
+        window.URL.revokeObjectURL(url)
+      }, 200)
     } catch (error) {
       console.error("Lỗi khi tạo file Excel:", error)
       alert("❌ Có lỗi xảy ra khi tạo file Excel. Hãy thử xuất lại.")
@@ -70,7 +88,7 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
         .pl-item { display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:12px; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.07); margin-bottom:5px; transition:all 0.18s; }
         .pl-item:hover { background:rgba(41,146,139,0.08); border-color:rgba(41,146,139,0.22); }
         .pl-num { display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:rgba(41,146,139,0.12); border:1px solid rgba(41,146,139,0.28); color:rgba(82,193,182,0.9); font-size:10px; font-weight:700; flex-shrink:0; }
-        .pl-name { font-size:13px; font-weight:500; color:rgba(255,255,255,0.78); flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; transition:color 0.18s; }
+        .pl-name { font-size:13px; font-weight:500; color:rgba(255,255,255,0.78); flex:1 0 auto; white-space:nowrap; transition:color 0.18s; }
         .pl-item:hover .pl-name { color:rgba(82,193,182,0.95); }
         .pl-winner-item { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border-radius:12px; background:rgba(255,255,255,0.025); border:1px solid rgba(255,255,255,0.07); margin-bottom:5px; transition:all 0.18s; }
         .pl-winner-item:hover { background:rgba(41,146,139,0.08); border-color:rgba(41,146,139,0.22); }
@@ -135,13 +153,15 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
                   maxHeight: "326px",
                 }}
               >
-                <div style={{ padding: "10px 10px" }}>
-                  {participants.map((name, index) => (
-                    <div key={index} className="pl-item">
-                      <div className="pl-num">{index + 1}</div>
-                      <span className="pl-name">{name}</span>
-                    </div>
-                  ))}
+                <div style={{ padding: "10px 10px", overflowX: "auto", width: "100%" }}>
+                  <div style={{ minWidth: "max-content", paddingBottom: "8px" }}>
+                    {participants.map((name, index) => (
+                      <div key={index} className="pl-item">
+                        <div className="pl-num">{index + 1}</div>
+                        <span className="pl-name">{name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </ScrollArea>
             )
@@ -169,16 +189,16 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
                     maxHeight: "326px",
                   }}
                 >
-                  <div style={{ padding: "10px 10px" }}>
-                    {[...winners].reverse().map((winner, index) => (
-                      <div key={index} className="pl-winner-item">
-                        <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
+                  <div style={{ padding: "10px 10px", overflowX: "auto", width: "100%" }}>
+                    <div style={{ minWidth: "max-content", paddingBottom: "8px" }}>
+                      {[...winners].reverse().map((winner, index) => (
+                        <div key={index} className="pl-winner-item" style={{ justifyContent: "flex-start", gap: "10px" }}>
                           <div className="pl-winner-num">{winners.length - index}</div>
-                          <span className="pl-name">{winner.name}</span>
+                          <span className="pl-name" style={{ flex: "0 1 auto", marginRight: "6px" }}>{winner.name}</span>
+                          <span className="pl-winner-prize">{winner.prize}</span>
                         </div>
-                        <span className="pl-winner-prize">{winner.prize}</span>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
                 </ScrollArea>
               </>

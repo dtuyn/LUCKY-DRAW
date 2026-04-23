@@ -33,9 +33,9 @@ export function Header() {
               <Image
                 src="/logo-wr1-white.png"
                 alt="WR1 Freight"
-                width={110}
-                height={42}
-                style={{ objectFit: "contain", filter: "brightness(1.05) drop-shadow(0 0 10px rgba(82,193,182,0.25))" }}
+                width={160}
+                height={60}
+                style={{ objectFit: "contain", filter: "brightness(1.1) drop-shadow(0 0 15px rgba(82,193,182,0.35))" }}
                 priority
               />
               <div
@@ -76,7 +76,7 @@ export function Header() {
             {/* Navigation */}
             <nav style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <Link
-                href="https://interlogistics.com.vn/vi"
+                href="https://wr1.com.vn/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -107,11 +107,11 @@ export function Header() {
                 }}
               >
                 <ExternalLink size={13} />
-                Tìm hiểu Interlog
+                Tìm hiểu WR1
               </Link>
 
               <Link
-                href="https://interlogistics.com.vn/vi/lien-he"
+                href="https://wr1.com.vn/contact-us/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -198,7 +198,7 @@ export function Header() {
               </div>
             </div>
             <div className="mt-6 p-4 bg-[#29928B]/20 rounded-xl border border-[#29928B]/40 backdrop-blur-sm">
-              <p className="text-sm text-white/90 italic">Chương trình quay số may mắn kỷ niệm 20 năm INTERLOG</p>
+              <p className="text-sm text-white/90 italic">Chương trình quay số may mắn chương trình WR1 Launching</p>
             </div>
           </div>
         </DialogContent>
