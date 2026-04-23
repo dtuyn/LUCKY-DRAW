@@ -56,24 +56,46 @@ export function AdminPanel({ configs, onSave }: AdminPanelProps) {
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className="bg-black/50 text-[#FFD700] border-[#FFD700]/50 hover:bg-[#FFD700]/20 hover:text-[#FFD700] hover:border-[#FFD700] font-sans transition-all duration-300"
+          style={{
+            fontFamily: "'Montserrat', sans-serif",
+            fontSize: 12,
+            fontWeight: 700,
+            letterSpacing: "0.05em",
+            padding: "6px 12px",
+            height: 34,
+            background: "rgba(41,146,139,0.1)",
+            border: "1.5px solid rgba(41,146,139,0.28)",
+            color: "rgba(82,193,182,0.85)",
+            borderRadius: 10,
+            transition: "all 0.2s",
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.background = "rgba(41,146,139,0.2)"
+            ;(e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(82,193,182,0.45)"
+            ;(e.currentTarget as HTMLButtonElement).style.color = "rgba(82,193,182,1)"
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLButtonElement).style.background = "rgba(41,146,139,0.1)"
+            ;(e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(41,146,139,0.28)"
+            ;(e.currentTarget as HTMLButtonElement).style.color = "rgba(82,193,182,0.85)"
+          }}
         >
-          <Settings className="w-5 h-5 mr-2" />
+          <Settings className="w-4 h-4 mr-2" />
           Cấu hình Giải Thưởng
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[700px] bg-black border-2 border-[#FFD700]/50 text-white max-h-[85vh] flex flex-col">
+      <DialogContent className="sm:max-w-[700px] bg-black/95 border-2 border-[#29928B]/40 text-white max-h-[85vh] flex flex-col backdrop-blur-xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-[#FFD700] flex items-center gap-2">
-            <Settings className="w-6 h-6" />
+          <DialogTitle className="text-xl font-bold text-[#52C1B6] flex items-center gap-2">
+            <Settings className="w-5 h-5" />
             Cấu hình Cơ Cấu Giải Thưởng
           </DialogTitle>
         </DialogHeader>
 
         <div className="flex-1 overflow-y-auto pr-4 mt-4 space-y-6">
-          <div className="bg-[#FFD700]/10 p-4 rounded-lg border border-[#FFD700]/30 text-sm text-gray-300">
-            <p><strong>Hướng dẫn:</strong> Bật chế độ "Cơ cấu Excel" nếu bạn muốn người trúng giải được lấy từ một ô cụ thể trong file Excel.</p>
-            <p className="mt-1">Ví dụ: Nếu giải Nhất lấy từ ô <strong>B40</strong>, hãy điền B40 vào ô tương ứng.</p>
+          <div className="bg-[#29928B]/10 p-4 rounded-lg border border-[#29928B]/30 text-sm text-gray-300">
+            <p><strong className="text-[#52C1B6]">Hướng dẫn:</strong> Bật chế độ "Cơ cấu Excel" nếu bạn muốn người trúng giải được lấy từ một ô cụ thể trong file Excel.</p>
+            <p className="mt-1">Ví dụ: Nếu giải Nhất lấy từ ô <strong className="text-[#52C1B6]">B40</strong>, hãy điền B40 vào ô tương ứng.</p>
           </div>
 
           <div className="space-y-4">
@@ -81,7 +103,7 @@ export function AdminPanel({ configs, onSave }: AdminPanelProps) {
               <div key={prize.id} className="p-4 bg-white/5 rounded-xl border border-white/10 space-y-4 relative">
                 <div className="flex gap-4">
                   <div className="flex-1 space-y-2">
-                    <Label className="text-[#FFD700]">Tên Giải Thưởng</Label>
+                    <Label className="text-[#52C1B6]">Tên Giải Thưởng</Label>
                     <Input
                       value={prize.name}
                       onChange={(e) => handleUpdatePrize(index, { name: e.target.value })}
@@ -91,7 +113,7 @@ export function AdminPanel({ configs, onSave }: AdminPanelProps) {
                   </div>
                   
                   <div className="w-32 space-y-2">
-                    <Label className="text-[#FFD700] block text-center">Cơ cấu Excel?</Label>
+                    <Label className="text-[#52C1B6] block text-center">Cơ cấu Excel?</Label>
                     <div className="flex justify-center items-center h-10">
                       <Switch
                         checked={prize.isPredetermined}
@@ -102,13 +124,13 @@ export function AdminPanel({ configs, onSave }: AdminPanelProps) {
                 </div>
 
                 {prize.isPredetermined && (
-                  <div className="flex items-center gap-4 bg-yellow-900/20 p-3 rounded-lg border border-yellow-700/50">
-                    <Label className="text-yellow-300 min-w-[100px]">Ô Excel chứa tên:</Label>
+                  <div className="flex items-center gap-4 bg-[#29928B]/10 p-3 rounded-lg border border-[#29928B]/30">
+                    <Label className="text-[#52C1B6] min-w-[100px]">Ô Excel chứa tên:</Label>
                     <Input
                       value={prize.excelCell}
                       onChange={(e) => handleUpdatePrize(index, { excelCell: e.target.value.toUpperCase() })}
-                      className="bg-black/50 border-yellow-500/30 text-white"
-                      placeholder="VD: B40 ho?c B1-B6"
+                      className="bg-black/50 border-[#29928B]/30 text-white focus-visible:ring-[#29928B]"
+                      placeholder="VD: B40 hoặc B1-B6"
                     />
                   </div>
                 )}
@@ -128,7 +150,7 @@ export function AdminPanel({ configs, onSave }: AdminPanelProps) {
           <Button
             onClick={handleAddPrize}
             variant="outline"
-            className="w-full border-dashed border-[#FFD700]/50 text-[#FFD700] hover:bg-[#FFD700]/10 hover:text-[#FFD700] bg-transparent h-12"
+            className="w-full border-dashed border-[#29928B]/40 text-[#52C1B6] hover:bg-[#29928B]/10 hover:text-[#52C1B6] hover:border-[#29928B]/60 bg-transparent h-12"
           >
             <Plus className="w-5 h-5 mr-2" />
             Thêm Giải Thưởng
@@ -139,7 +161,7 @@ export function AdminPanel({ configs, onSave }: AdminPanelProps) {
           <Button variant="ghost" onClick={() => setIsOpen(false)} className="text-white hover:bg-white/10">
             Hủy
           </Button>
-          <Button onClick={handleSave} className="bg-[#FFD700] text-black hover:bg-[#FFD700]/90 font-bold">
+          <Button onClick={handleSave} className="bg-[#29928B] text-white hover:bg-[#24ADA0] font-bold shadow-lg shadow-[#29928B]/30">
             <Save className="w-5 h-5 mr-2" />
             Lưu Cấu Hình
           </Button>

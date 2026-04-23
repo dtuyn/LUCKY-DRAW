@@ -296,21 +296,28 @@ export function LuckWheel({
                 " ",
               )
 
-              // Text position - adjust based on number of participants
-              const textRadius = participants.length > 12 ? 150 : 180
+              // Dynamic font size based on number of participants (smaller to fit better)
+              const fontSize =
+                participants.length > 50 ? 9 : participants.length > 30 ? 10 : participants.length > 15 ? 12 : 14
+
+              // Fixed text radius at exact middle of available space (radius ~100 to 250 -> middle is 175)
+              const textRadius = 175
               const textX = 250 + textRadius * Math.cos(midAngle)
               const textY = 250 + textRadius * Math.sin(midAngle)
               const textAngle = (midAngle * 180) / Math.PI
-
-              // Dynamic font size based on number of participants
-              const fontSize =
-                participants.length > 20 ? 14 : participants.length > 15 ? 16 : participants.length > 10 ? 18 : 20
 
               // Highlight the predetermined winner if available
               const isWinner = participant === predeterminedWinner
               const fillColor = isWinner
                 ? "#FFD700" // Gold color for winner
                 : segmentColors[index % segmentColors.length]
+
+              // Truncate long names to prevent spilling out of the wheel
+              // Available width is ~140px. Average char width is roughly fontSize * 0.55
+              const maxChars = Math.max(10, Math.floor(140 / (fontSize * 0.55)))
+              const displayName = participant.length > maxChars 
+                ? participant.substring(0, maxChars - 2) + ".." 
+                : participant
 
               return (
                 <g key={index}>
@@ -330,7 +337,7 @@ export function LuckWheel({
                       fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                     }}
                   >
-                    {participant}
+                    {displayName}
                   </text>
                 </g>
               )
@@ -344,92 +351,53 @@ export function LuckWheel({
             onClick={handleSpin}
             disabled={participants.length === 0 || isSpinning}
             className={cn(
-              "relative rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105",
+              "relative rounded-full shadow-[0_0_50px_rgba(41,146,139,0.5)] hover:shadow-[0_0_80px_rgba(82,193,182,0.7)] transition-all duration-500 transform hover:scale-105",
               "w-28 h-28 sm:w-36 sm:h-36 md:w-44 md:h-44 lg:w-52 lg:h-52 xl:w-60 xl:h-60",
-              "flex items-center justify-center overflow-hidden",
-              "disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100",
-              isSpinning && "animate-pulse",
+              "flex items-center justify-center overflow-hidden cursor-pointer",
+              "disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-[0_0_50px_rgba(41,146,139,0.5)]",
+              "border-[3px] border-[rgba(82,193,182,0.3)] hover:border-[rgba(82,193,182,0.6)]",
             )}
             style={{
-              background: `
-                radial-gradient(circle at center, 
-                  rgba(255,255,255,1) 0%, 
-                  rgba(255,255,255,1) 30%, 
-                  rgba(255,215,0,0.3) 50%, 
-                  rgba(255,215,0,0.1) 70%, 
-                  transparent 100%
-                ),
-                conic-gradient(from 0deg,
-                  #FF6B6B 0deg,
-                  #FF8E53 20deg,
-                  #FF6B9D 40deg,
-                  #C44569 60deg,
-                  #F8B500 80deg,
-                  #FF6B6B 100deg,
-                  #4ECDC4 120deg,
-                  #45B7D1 140deg,
-                  #96CEB4 160deg,
-                  #FFEAA7 180deg,
-                  #DDA0DD 200deg,
-                  #98D8C8 220deg,
-                  #F7DC6F 240deg,
-                  #BB8FCE 260deg,
-                  #85C1E9 280deg,
-                  #F8C471 300deg,
-                  #EC7063 320deg,
-                  #AF7AC5 340deg,
-                  #FF6B6B 360deg
-                )
-              `,
+              background: `linear-gradient(135deg, rgba(6,14,13,0.95) 0%, rgba(26,107,102,0.85) 50%, rgba(36,173,160,0.6) 100%)`,
+              backdropFilter: "blur(16px)",
+              WebkitBackdropFilter: "blur(16px)",
             }}
           >
-            {/* Sunburst rays effect */}
-            <div className="absolute inset-0 rounded-full overflow-hidden">
-              {[...Array(60)].map((_, i) => (
-                <div
-                  key={i}
-                  className="absolute w-0.5 bg-gradient-to-r from-transparent via-white to-transparent opacity-60"
-                  style={{
-                    height: "50%",
-                    top: "50%",
-                    left: "50%",
-                    transformOrigin: "0 0",
-                    transform: `rotate(${i * 6}deg) translateX(-50%)`,
-                  }}
-                />
-              ))}
-            </div>
+            {/* Glowing ambient orb behind logo */}
+            <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(82,193,182,0.4)_0%,transparent_70%)] opacity-90" />
 
-            {/* Concentric circles */}
-            <div className="absolute inset-2 rounded-full border-4 border-white/30"></div>
-            <div className="absolute inset-4 rounded-full border-2 border-white/20"></div>
-            <div className="absolute inset-6 rounded-full border border-white/10"></div>
+            {/* Refined concentric rings for technical aesthetic */}
+            <div className="absolute inset-3 sm:inset-4 rounded-full border border-white/20 border-dashed" />
+            <div className="absolute inset-6 sm:inset-8 rounded-full border border-[rgba(82,193,182,0.4)]" />
 
-            {/* Center white circle with logo */}
-            <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 xl:w-32 xl:h-32 bg-white rounded-full flex items-center justify-center shadow-lg border-2 border-gold-accent">
+            {/* Glowing sweep effect default */}
+            <div className="absolute inset-0 rounded-full opacity-30 animate-spin" style={{ background: "conic-gradient(from 0deg, transparent 0deg, transparent 180deg, rgba(255,255,255,0.4) 360deg)", animationDuration: "5s" }} />
+
+            {/* Center Logo */}
+            <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 lg:w-32 lg:h-32 xl:w-40 xl:h-40 flex items-center justify-center p-1 sm:p-2">
               <img
-                src="/images/20namlogo.png"
-                alt="INTERLOG 20 Years Logo"
+                src="/images/logo-wr1-white.png"
+                alt="WR1 Logo"
                 className={cn(
-                  "w-full h-full object-contain p-1 transition-all duration-300",
-                  isSpinning && "opacity-70",
+                  "w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(82,193,182,0.8)] transition-all duration-300",
+                  isSpinning && "opacity-80 scale-95",
                 )}
               />
             </div>
 
-            {/* Rotating animation overlay when spinning */}
+            {/* High-speed spin rings Overlay */}
             {isSpinning && (
               <div
                 className="absolute inset-0 rounded-full animate-spin"
                 style={{
                   background: `conic-gradient(from 0deg,
                     transparent 0deg,
-                    rgba(255,215,0,0.3) 90deg,
+                    rgba(82,193,182,0.8) 90deg,
                     transparent 180deg,
-                    rgba(255,215,0,0.3) 270deg,
+                    rgba(82,193,182,0.8) 270deg,
                     transparent 360deg
                   )`,
-                  animationDuration: "2s",
+                  animationDuration: "1s",
                 }}
               />
             )}
