@@ -3,12 +3,13 @@
 import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { LuckWheel } from "@/components/luck-wheel"
 import { ParticipantList } from "@/components/participant-list"
 import { Header } from "@/components/header"
 import { LoginScreen } from "@/components/login-screen"
-import { Upload, FileSpreadsheet, Users, Trophy, Trash2, AlertCircle, CheckCircle2 } from "lucide-react"
+import { Upload, FileSpreadsheet, Users, Trophy, Trash2, AlertCircle, CheckCircle2, Gift } from "lucide-react"
 import * as XLSX from "xlsx"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
@@ -1046,7 +1047,10 @@ export default function HomePage() {
           {/* ══════════════════════════════════════════
               Spinning Wheel Section
           ══════════════════════════════════════════ */}
-          <div className="wr1-page-enter-3" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div className="wr1-page-enter-3 relative w-full" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+            
+
+
             {participants.length > 0 ? (
               <LuckWheel
                 participants={getWheelParticipants()}
