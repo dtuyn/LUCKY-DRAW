@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Users, Trophy, Download } from "lucide-react"
 import * as XLSX from "xlsx"
 
@@ -144,26 +144,34 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
                 <span>Tải file Excel để bắt đầu</span>
               </div>
             ) : (
-              <ScrollArea
-                style={{
-                  flex: 1,
-                  borderRadius: 13,
-                  border: "1px solid rgba(41,146,139,0.12)",
-                  background: "rgba(255,255,255,0.015)",
-                  maxHeight: "326px",
-                }}
-              >
-                <div style={{ padding: "10px 10px", overflowX: "auto", width: "100%" }}>
-                  <div style={{ minWidth: "max-content", paddingBottom: "8px" }}>
-                    {participants.map((name, index) => (
-                      <div key={index} className="pl-item">
-                        <div className="pl-num">{index + 1}</div>
-                        <span className="pl-name">{name}</span>
-                      </div>
-                    ))}
+              <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+                <ScrollArea
+                  style={{
+                    flex: 1,
+                    borderRadius: 13,
+                    border: "1px solid rgba(41,146,139,0.12)",
+                    background: "rgba(255,255,255,0.015)",
+                    maxHeight: "326px", // Đã trả lại chiều cao như cũ
+                  }}
+                >
+                  <div style={{ padding: "10px 10px", overflowX: "auto", width: "100%" }}>
+                    <div style={{ minWidth: "max-content", paddingBottom: "8px" }}>
+                      {participants.map((name, index) => (
+                        <div key={index} className="pl-item">
+                          <div className="pl-num">{index + 1}</div>
+                          <span className="pl-name">{name}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </ScrollArea>
+                  <ScrollBar orientation="horizontal" />
+                </ScrollArea>
+                {participants.length > 6 && (
+                  <div style={{ textAlign: "center", fontSize: "11px", color: "rgba(82,193,182,0.6)", marginTop: "8px", fontWeight: 600 }}>
+                    <span style={{ animation: "wr1-pulse 2s infinite" }}>↓ Cuộn danh sách để xem thêm ({participants.length} người) ↓</span>
+                  </div>
+                )}
+              </div>
             )
           ) : (
             winners.length === 0 ? (
@@ -173,7 +181,7 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
                 <span>Hãy quay số để tìm người may mắn</span>
               </div>
             ) : (
-              <>
+              <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
                 <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
                   <button className="pl-export-btn" onClick={handleExport}>
                     <Download size={11} />
@@ -186,7 +194,7 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
                     borderRadius: 13,
                     border: "1px solid rgba(41,146,139,0.12)",
                     background: "rgba(255,255,255,0.015)",
-                    maxHeight: "326px",
+                    maxHeight: "326px", // Đã trả lại chiều cao như cũ
                   }}
                 >
                   <div style={{ padding: "10px 10px", overflowX: "auto", width: "100%" }}>
@@ -200,8 +208,14 @@ export function ParticipantList({ participants, winners = [] }: ParticipantListP
                       ))}
                     </div>
                   </div>
+                  <ScrollBar orientation="horizontal" />
                 </ScrollArea>
-              </>
+                {winners.length > 6 && (
+                  <div style={{ textAlign: "center", fontSize: "11px", color: "rgba(82,193,182,0.6)", marginTop: "8px", fontWeight: 600 }}>
+                    <span style={{ animation: "wr1-pulse 2s infinite" }}>↓ Cuộn danh sách để xem thêm ({winners.length} người) ↓</span>
+                  </div>
+                )}
+              </div>
             )
           )}
         </div>

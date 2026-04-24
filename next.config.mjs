@@ -9,6 +9,8 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  basePath: '/luckydraw',
+  assetPrefix: '/luckydraw/',
 }
 
 export default nextConfig

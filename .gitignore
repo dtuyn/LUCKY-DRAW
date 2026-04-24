@@ -25,3 +25,31 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# extra files
+*.zip
+*.rar
+/deploy_temp/
+curl_config.txt
+# root scripts (optional, but usually not part of core next.js source)
+/check_dir.js
+/check_env.js
+/check_node_login.js
+/clear_cache.js
+/debug_server.js
+/deploy_fix.js
+/deploy_https_fix.js
+/find_node.js
+/find_npm.js
+/fix_hooks.js
+/fix_perms.js
+/list_node_apps.js
+/npm_install.js
+/read_shell_config.js
+/remote_extract2.js
+/rename_dir.js
+/retry_npm_install.js
+/test_ssh.js
+/trigger_restart.js
+/wipe_next.js
+/zip.js

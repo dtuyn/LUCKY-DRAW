@@ -57,7 +57,7 @@ export function AnniversaryLogin({ onLogin }: AnniversaryLoginProps) {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/images/login-background.jpg')",
+          backgroundImage: "url('/luckydraw/images/login-background.jpg')",
         }}
       >
         <div className="absolute inset-0 bg-black/60"></div>

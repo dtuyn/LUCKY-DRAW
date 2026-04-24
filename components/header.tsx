@@ -31,7 +31,7 @@ export function Header() {
             {/* Logo */}
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
               <Image
-                src="/logo-wr1-white.png"
+                src="/luckydraw/logo-wr1-white.png"
                 alt="WR1 Freight"
                 width={160}
                 height={60}

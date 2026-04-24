@@ -410,39 +410,13 @@ export default function HomePage() {
     setIsResetModalOpen(true)
   }
 
-  // Sửa lại hàm getWheelParticipants để đảm bảo hiển thị đúng danh sách người tham gia
+  // Danh sách cố định hiển thị trên wheel - KHÔNG thay đổi khi đổi giải
+  // Luôn dùng toàn bộ participants để wheel không bị re-render / nhảy
   const getWheelParticipants = () => {
-    console.log("Getting wheel participants for prize ID:", selectedPrize)
-
-    const prizeConfig = prizeConfigs.find(p => p.id === selectedPrize)
-
-    // Giải Khuyến khích (không cơ cấu): quay trong danh sách chung trừ người đã trúng
-    if (prizeConfig && !prizeConfig.isPredetermined) {
-      const list =
-        khuyenKhichParticipants.length > 0
-          ? khuyenKhichParticipants
-          : participants.filter((p) => !excludedParticipants.includes(p))
-      console.log("[Khuyến khích] Danh sách:", list)
-      return list
+    // Đảm bảo predeterminedWinner luôn có mặt trong danh sách
+    if (predeterminedWinner && !participants.includes(predeterminedWinner)) {
+      return [...participants, predeterminedWinner]
     }
-
-    // Giải cơ cấu: HIỆN THỊ toàn bộ người tham gia để không lộ kết quả
-    // (Vòng quay sẽ âm thầm dừng đúng người trong range qua predeterminedWinner)
-    // Đảm bảo người được chọn từ range có trong danh sách
-    if (prizeConfig?.isPredetermined && selectedPrize) {
-      const baseList = participants.filter((p) => !excludedParticipants.includes(p))
-      const candidates = mappedWinners[selectedPrize] || []
-      // Thêm những người trong range vào danh sách nếu chưa có
-      // (trong trưỜng hợp người trong range không có trong danh sách tổng quát)
-      const fullList = [...baseList]
-      candidates.forEach(c => {
-        if (!fullList.includes(c)) fullList.push(c)
-      })
-      console.log(`[${prizeConfig.name}] Wheel hiển thị ${fullList.length} người, winner sẽ được force từ candidates:`, candidates)
-      return fullList
-    }
-
-    // Fallback
     return [...participants]
   }
 
@@ -1164,7 +1138,13 @@ export default function HomePage() {
         isOpen={showWinnerPopup}
         winner={actualWinner}
         prize={actualPrize}
-        onClose={() => setShowWinnerPopup(false)}
+        onClose={() => {
+          if (actualWinner) {
+            handleRemoveWinner(actualWinner)
+          } else {
+            setShowWinnerPopup(false)
+          }
+        }}
         onContinue={() => {
           if (actualWinner) {
             handleRemoveWinner(actualWinner)

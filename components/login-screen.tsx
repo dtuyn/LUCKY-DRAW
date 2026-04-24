@@ -612,7 +612,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
             zIndex: 2,
           }}>
             <Image
-              src="/logo-wr1-white.png"
+              src="/luckydraw/logo-wr1-white.png"
               alt="WR1 Freight – Multi-modal Consolidator"
               width={450}
               height={170}

@@ -308,11 +308,8 @@ export function LuckWheel({
               const textY = 250 + textRadius * Math.sin(midAngle)
               const textAngle = (midAngle * 180) / Math.PI
 
-              // Highlight the predetermined winner if available
-              const isWinner = participant === predeterminedWinner
-              const fillColor = isWinner
-                ? "#FFD700" // Gold color for winner
-                : segmentColors[index % segmentColors.length]
+              // Hide predetermined winner by assigning normal colors.
+              const fillColor = segmentColors[index % segmentColors.length]
 
               // Truncate long names to prevent spilling out of the wheel
               // Available width is ~140px. Average char width is roughly fontSize * 0.55
@@ -328,14 +325,15 @@ export function LuckWheel({
                     x={textX}
                     y={textY}
                     fill="white"
+                    stroke="rgba(0,0,0,0.7)"
+                    strokeWidth={fontSize > 12 ? "2.5" : "1.5"}
                     fontSize={fontSize}
                     fontWeight="bold"
                     textAnchor="middle"
                     dominantBaseline="middle"
                     transform={`rotate(${textAngle > 90 && textAngle < 270 ? textAngle + 180 : textAngle}, ${textX}, ${textY})`}
                     style={{
-                      textShadow: "2px 2px 4px rgba(0,0,0,0.8)",
-                      filter: "drop-shadow(1px 1px 2px rgba(0,0,0,0.8))",
+                      paintOrder: "stroke fill",
                       fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
                     }}
                   >
@@ -378,7 +376,7 @@ export function LuckWheel({
             {/* Center Logo */}
             <div className="relative z-10 w-[75%] h-[75%] flex items-center justify-center">
               <img
-                src="/images/logo-wr1-white.png"
+                src="/luckydraw/logo-wr1-white.png"
                 alt="WR1 Logo"
                 className={cn(
                   "w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(82,193,182,0.8)] transition-all duration-300",
