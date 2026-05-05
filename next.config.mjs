@@ -11,6 +11,7 @@ const nextConfig = {
   },
   basePath: '/luckydraw',
   assetPrefix: '/luckydraw/',
+  output: 'standalone',
 }
 
 export default nextConfig

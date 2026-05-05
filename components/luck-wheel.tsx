@@ -1,8 +1,6 @@
 "use client"
 
-import type React from "react"
-
-import { useState, useRef, useEffect, useCallback } from "react"
+import React, { useState, useRef, useEffect, useCallback } from "react"
 import { cn } from "@/lib/utils"
 
 interface LuckWheelProps {
@@ -15,7 +13,7 @@ interface LuckWheelProps {
   selectedPrize?: string | null // Thêm prop để kiểm tra giải thưởng đã chọn
 }
 
-export function LuckWheel({
+function LuckWheelComponent({
   participants,
   onSpinEnd,
   isSpinning,
@@ -25,9 +23,8 @@ export function LuckWheel({
   selectedPrize,
 }: LuckWheelProps) {
   const wheelRef = useRef<HTMLDivElement>(null)
-  const [currentRotation, setCurrentRotation] = useState(0)
+  const currentRotationRef = useRef(0)
   const [isSpinningFast, setIsSpinningFast] = useState(false)
-  const [totalRotation, setTotalRotation] = useState(0)
   const [audioEnabled, setAudioEnabled] = useState(true)
 
   const animationFrameRef = useRef<number | null>(null)
@@ -55,7 +52,10 @@ export function LuckWheel({
       lastTimeRef.current = time
 
       // Rotate counter-clockwise at a very slow speed (2 degrees per second)
-      setCurrentRotation((prev) => (prev - (deltaTime / 1000) * 2) % 360)
+      currentRotationRef.current = (currentRotationRef.current - (deltaTime / 1000) * 2) % 360
+      if (wheelRef.current) {
+        wheelRef.current.style.transform = `translateZ(0) rotate(${currentRotationRef.current}deg)`
+      }
       animationFrameRef.current = requestAnimationFrame(animate)
     }
     animationFrameRef.current = requestAnimationFrame(animate)
@@ -190,12 +190,15 @@ export function LuckWheel({
       )
     }
 
-    const totalRotationValue = 5760 + randomStopAngle // 16 vòng + góc dừng
-    setTotalRotation(totalRotationValue)
+    const currentRot = currentRotationRef.current
+    let diff = (randomStopAngle - currentRot) % 360
+    if (diff < 0) diff += 360
+    const totalRotationValue = currentRot + diff + 5760 // 16 full rotations + target angle
 
-    // Cập nhật CSS custom property để animation biết dừng ở đâu
+    // Cập nhật CSS transform và transition trực tiếp trên DOM
     if (wheelRef.current) {
-      wheelRef.current.style.setProperty("--final-rotation", `${totalRotationValue}deg`)
+      wheelRef.current.style.transition = "transform 10s cubic-bezier(0.17, 0.67, 0.12, 0.99)"
+      wheelRef.current.style.transform = `translateZ(0) rotate(${totalRotationValue}deg)`
     }
 
     // Phát nhạc quay số (nếu có thể)
@@ -215,11 +218,16 @@ export function LuckWheel({
 
       setIsSpinningFast(false)
 
+      if (wheelRef.current) {
+        wheelRef.current.style.transition = "none"
+        currentRotationRef.current = totalRotationValue % 360
+        wheelRef.current.style.transform = `translateZ(0) rotate(${currentRotationRef.current}deg)`
+      }
+
       // *** FIX CHÍNH: LUÔN sử dụng predeterminedWinner nếu có ***
       if (predeterminedWinner) {
         console.log("✅ Using predetermined winner:", predeterminedWinner)
         onSpinEnd(predeterminedWinner) // Chỉ gọi callback để parent component xử lý
-        setCurrentRotation(randomStopAngle)
         return // QUAN TRỌNG: return ngay để không chạy code random bên dưới
       }
 
@@ -252,9 +260,6 @@ export function LuckWheel({
       )
 
       onSpinEnd(actualWinner) // Chỉ gọi callback để parent component xử lý
-
-      // Set rotation về vị trí cuối cùng thực tế
-      setCurrentRotation(randomStopAngle)
     }, 10000)
   }
 
@@ -266,15 +271,12 @@ export function LuckWheel({
       <div
         ref={wheelRef}
         className={cn(
-          "relative w-full h-full rounded-full shadow-2xl border-2 border-gold-accent sm:border-3 lg:border-4",
-          isSpinningFast && "animate-spin-wheel-fast",
+          "relative w-full h-full rounded-full shadow-2xl border-2 border-gold-accent sm:border-3 lg:border-4"
         )}
-        style={
-          {
-            transform: isSpinningFast ? undefined : `rotate(${currentRotation}deg)`,
-            "--final-rotation": `${totalRotation}deg`,
-          } as React.CSSProperties
-        }
+        style={{
+          willChange: "transform",
+          transform: "translateZ(0)",
+        }}
       >
         {participants.length === 0 ? (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-800/70 text-white text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold rounded-full px-4 text-center font-sans">
@@ -408,3 +410,6 @@ export function LuckWheel({
     </div>
   )
 }
+
+// Bọc memo để ngăn re-render khi parent state thay đổi không liên quan
+export const LuckWheel = React.memo(LuckWheelComponent)

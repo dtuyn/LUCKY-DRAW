@@ -2,11 +2,16 @@
 
 import Link from "next/link"
 import Image from "next/image"
+import type React from "react"
 import { useState } from "react"
 import { ExternalLink, Phone, User } from "lucide-react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 
-export function Header() {
+interface HeaderProps {
+  adminPanel?: React.ReactNode
+}
+
+export function Header({ adminPanel }: HeaderProps) {
   const [isAuthorPopupOpen, setIsAuthorPopupOpen] = useState(false)
 
   return (
@@ -33,8 +38,8 @@ export function Header() {
               <Image
                 src="/luckydraw/logo-wr1-white.png"
                 alt="WR1 Freight"
-                width={160}
-                height={60}
+                width={240}
+                height={90}
                 style={{ objectFit: "contain", filter: "brightness(1.1) drop-shadow(0 0 15px rgba(82,193,182,0.35))" }}
                 priority
               />
@@ -200,6 +205,13 @@ export function Header() {
             <div className="mt-6 p-4 bg-[#29928B]/20 rounded-xl border border-[#29928B]/40 backdrop-blur-sm">
               <p className="text-sm text-white/90 italic">Chương trình quay số may mắn chương trình WR1 Launching</p>
             </div>
+
+            {/* Hidden Admin Panel - accessible from here */}
+            {adminPanel && (
+              <div className="mt-6 flex justify-center">
+                {adminPanel}
+              </div>
+            )}
           </div>
         </DialogContent>
       </Dialog>

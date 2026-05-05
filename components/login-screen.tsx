@@ -713,7 +713,7 @@ export function LoginScreen({ onLogin }: LoginScreenProps) {
               <button
                 type="submit"
                 className="wr1-btn"
-                disabled={isLoading || !password}
+                disabled={isLoading}
                 style={{ marginTop: 6 }}
               >
                 {isLoading ? (

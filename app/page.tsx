@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useMemo, useCallback } from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { LuckWheel } from "@/components/luck-wheel"
@@ -410,15 +410,13 @@ export default function HomePage() {
     setIsResetModalOpen(true)
   }
 
-  // Danh sách cố định hiển thị trên wheel - KHÔNG thay đổi khi đổi giải
-  // Luôn dùng toàn bộ participants để wheel không bị re-render / nhảy
-  const getWheelParticipants = () => {
-    // Đảm bảo predeterminedWinner luôn có mặt trong danh sách
+  // Memoize wheel participants để tránh re-render SVG khi các state khác thay đổi
+  const wheelParticipants = useMemo(() => {
     if (predeterminedWinner && !participants.includes(predeterminedWinner)) {
       return [...participants, predeterminedWinner]
     }
-    return [...participants]
-  }
+    return participants
+  }, [participants, predeterminedWinner])
 
   // Debug effect to log state changes
   useEffect(() => {
@@ -875,7 +873,7 @@ export default function HomePage() {
       ))}
 
       {/* ── Header ── */}
-      <Header />
+      <Header adminPanel={<AdminPanel configs={prizeConfigs} onSave={handleSaveConfig} />} />
 
       {/* ── Main Content ── */}
       <main style={{ position: "relative", zIndex: 10, minHeight: "100vh", paddingTop: 64 }}>
@@ -950,7 +948,6 @@ export default function HomePage() {
                     <Trophy size={13} style={{ marginRight: 2 }} />
                     Chọn Giải Thưởng
                   </p>
-                  <AdminPanel configs={prizeConfigs} onSave={handleSaveConfig} />
                 </div>
 
                 <hr className="wr1-shimmer-line" style={{ marginBottom: 18 }} />
@@ -980,8 +977,7 @@ export default function HomePage() {
                     </SelectTrigger>
                     <SelectContent
                       style={{
-                        background: "rgba(6,14,13,0.95)",
-                        backdropFilter: "blur(20px)",
+                        background: "rgb(6,16,14)",
                         border: "1px solid rgba(41,146,139,0.3)",
                         borderRadius: 14,
                         fontFamily: "var(--wr1-font)",
@@ -1086,7 +1082,7 @@ export default function HomePage() {
             <div className="flex-shrink-0 flex justify-center items-center order-1 xl:order-2">
               {participants.length > 0 ? (
                 <LuckWheel
-                  participants={getWheelParticipants()}
+                  participants={wheelParticipants}
                   onSpinEnd={handleSpinEnd}
                   isSpinning={isSpinning}
                   onSpinStart={handleSpinStart}
